@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BioStack AI</title>
+    <style>
+        :root {
+            --bg-primary: #0B0B0C;
+            --bg-secondary: #161618;
+            --border-color: #242427;
+            --text-primary: #FFFFFF;
+            --text-secondary: #8E8E93;
+            
+            --accent-green: #34C759;
+            --accent-amber: #FF9500;
+            --accent-red: #FF3B30;
+            --accent-blue: #0A84FF;
+            --accent-purple: #BF5AF2;
+
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --transition-speed: 0.25s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            font-size: 16px;
+            line-height: 1.4;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* --- Header / Status Dashboard --- */
+        header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Efficiency Panel */
+        .efficiency-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .efficiency-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .efficiency-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .efficiency-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-green);
+            transition: color var(--transition-speed);
+        }
+
+        .progress-bar-container {
+            background-color: var(--border-color);
+            border-radius: 8px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-amber), var(--accent-green));
+            border-radius: 8px;
+            transition: width 0.5s ease-out;
+        }
+
+        .diagnostic-box {
+            font-size: 13px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--accent-blue);
+            padding: 10px 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .diagnostic-item {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .diagnostic-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Global Tactile Elements --- */
+        .btn-interactive {
+            transition: transform 0.1s ease, opacity var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .btn-interactive:active {
+            transform: scale(0.96);
+        }
+
+        /* --- Scheduler Options / Modes --- */
+        .scheduler-control {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 8px;
+            background-color: var(--bg-primary);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .mode-btn.active {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .ai-optimize-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1d976c, #34c759);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(52, 199, 89, 0.25);
+        }
+
+        /* --- Tabs --- */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* --- Timeline (Tab 1) --- */
+        .timeline-section {
+            margin-bottom: 24px;
+        }
+
+        .slot-header {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .slot-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .slot-empty-placeholder {
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Supplement Card */
+        .supp-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color var(--transition-speed);
+        }
+
+        .supp-card.has-conflict {
+            border-color: var(--accent-red);
+        }
+
+        .supp-card.has-warning {
+            border-color: var(--accent-amber);
+        }
+
+        .supp-card.has-synergy {
+            border-color: var(--accent-green);
+        }
+
+        .supp-header {
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .supp-info-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .supp-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .supp-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge-kpd {
+            background-color: rgba(52, 199, 89, 0.15);
+            color: var(--accent-green);
+        }
+
+        .badge-kpd.medium {
+            background-color: rgba(255, 149, 0, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .badge-kpd.low {
+            background-color: rgba(255, 59, 48, 0.15);
+            color: var(--accent-red);
+        }
+
+        .supp-form-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .supp-chevron {
+            font-size: 12px;
+            color: var(--text-secondary);
+            transition: transform var(--transition-speed);
+        }
+
+        .supp-chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .supp-details-panel {
+            display: none;
+            padding: 14px;
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(255, 255, 255, 0.01);
+            font-size: 13px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .supp-details-panel.show {
+            display: flex;
+        }
+
+        .biochemistry-text {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .alert-box {
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .alert-box.conflict {
+            background-color: rgba(255, 59, 48, 0.1);
+            color: #ff453a;
+            border-left: 3px solid var(--accent-red);
+        }
+
+        .alert-box.synergy {
+            background-color: rgba(52, 199, 89, 0.1);
+            color: #30d158;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .alert-box.warning {
+            background-color: rgba(255, 149, 0, 0.1);
+            color: #ff9f0a;
+            border-left: 3px solid var(--accent-amber);
+        }
+
+        .supp-actions-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .supp-select-timing {
+            flex: 1;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .btn-delete-supp {
+            background-color: rgba(255, 59, 48, 0.1);
+            color: var(--accent-red);
+            border: 1px solid rgba(255, 59, 48, 0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .export-section {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .btn-export {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        /* --- AI Scanner (Tab 2) --- */
+        .search-container {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 14px 14px 40px;
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            transition: border-color var(--transition-speed);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 100;
+            max-height: 250px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: none;
+        }
+
+        .autocomplete-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .autocomplete-item:last-child {
+            border-bottom: none;
+        }
+
+        .autocomplete-item:hover {
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        /* Configurator Panel */
+        .configurator-panel {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .configurator-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-select:focus, .form-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .omega-parameters {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .btn-add-stack {
+            width: 100%;
+            background-color: var(--accent-blue);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(10, 132, 255, 0.25);
+        }
+
+        /* --- Profile / Premium (Tab 3) --- */
+        .premium-card {
+            background: linear-gradient(135deg, #1c1c1e, #2c2c2e);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, #ffd700, #ff9500);
+            color: #000;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .premium-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .premium-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-premium-toggle {
+            background: linear-gradient(135deg, #ffd700, #ff9500);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 149, 0, 0.3);
+        }
+
+        .btn-premium-toggle.active {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: none;
+        }
+
+        /* Biohacking Logs & Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-item {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Information panel */
+        .bio-guide {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .bio-guide-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .guide-rule {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            padding-left: 14px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .guide-rule::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* --- Bottom Navigation Bar --- */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            background-color: rgba(22, 22, 24, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding-bottom: env(safe-area-inset-bottom, 0);
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            gap: 4px;
+            cursor: pointer;
+            height: 100%;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-item.active {
+            color: var(--accent-green);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- --- Header --- -->
+        <header>
+            <div class="logo-area">
+                <span class="logo-icon">🧬</span>
+                <h1>BioStack AI</h1>
+            </div>
+        </header>
+
+        <!-- --- Tab 1: My Stack --- -->
+        <div id="tab-stack" class="tab-content active">
+            
+            <!-- Efficiency Panel -->
+            <div class="efficiency-card">
+                <div class="efficiency-header">
+                    <span class="efficiency-title">Коэффициент синергии стека</span>
+                    <span id="efficiency-value" class="efficiency-value">100%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="efficiency-progress" class="progress-bar-fill"></div>
+                </div>
+                <div id="diagnostic-log" class="diagnostic-box">
+                    <div class="diagnostic-item">📊 Стек сбалансирован. Добавьте добавки для биохимического анализа.</div>
+                </div>
+            </div>
+
+            <!-- Optimizer Panel -->
+            <div class="scheduler-control">
+                <div class="mode-selector">
+                    <button class="mode-btn btn-interactive active" onclick="changeSlotsMode(3)">3 Приема</button>
+                    <button class="mode-btn btn-interactive" onclick="changeSlotsMode(4)">4 Приема</button>
+                    <button class="mode-btn btn-interactive" onclick="changeSlotsMode(6)">6 Приемов</button>
+                </div>
+                <button class="ai-optimize-btn btn-interactive" onclick="runAIOptimization()">
+                    <span>🧬</span> ИИ-Оптимизация Стека
+                </button>
+            </div>
+
+            <!-- Time Slots Timeline -->
+            <div id="timeline-container">
+                <!-- Will be dynamically populated via JS -->
+            </div>
+
+            <!-- Export -->
+            <div class="export-section">
+                <button class="btn-export btn-interactive" onclick="copyScheduleToClipboard()">📋 Скопировать план текстом</button>
+            </div>
+
+        </div>
+
+        <!-- --- Tab 2: AI Scanner --- -->
+        <div id="tab-scanner" class="tab-content">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-bar" class="search-input" placeholder="Поиск БАДа (например: Магний, Омега...)" oninput="handleSearch()">
+                <div id="autocomplete-list" class="autocomplete-list"></div>
+            </div>
+
+            <!-- Configurator Panel -->
+            <div id="configurator" class="configurator-panel">
+                <h3 id="configurator-title" class="configurator-title">Настройка добавки</h3>
+                
+                <div class="form-group">
+                    <label class="form-label" for="config-form">Биохимическая форма</label>
+                    <select id="config-form" class="form-select" onchange="handleFormChange()"></select>
+                    <div id="config-form-note" class="form-note"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="dosage-label" for="config-dosage">Дозировка</label>
+                    <input type="number" id="config-dosage" class="form-input" placeholder="Введите дозировку">
+                </div>
+
+                <!-- Omega Special Panel -->
+                <div id="omega-panel" class="omega-parameters">
+                    <div>
+                        <label class="form-label" for="omega-epa">EPA (мг)</label>
+                        <input type="number" id="omega-epa" class="form-input" placeholder="мг" oninput="handleOmegaCalculations()">
+                    </div>
+                    <div>
+                        <label class="form-label" for="omega-dha">DHA (мг)</label>
+                        <input type="number" id="omega-dha" class="form-input" placeholder="мг" oninput="handleOmegaCalculations()">
+                    </div>
+                </div>
+                <div id="omega-status-box" class="alert-box warning" style="display:none; margin-bottom: 16px;"></div>
+
+                <div class="form-group">
+                    <label class="form-label" for="config-time">Временной слот</label>
+                    <select id="config-time" class="form-select"></select>
+                </div>
+
+                <button class="btn-add-stack btn-interactive" onclick="addSupplementToStack()">Добавить в Стек</button>
+            </div>
+        </div>
+
+        <!-- --- Tab 3: Profile --- -->
+        <div id="tab-profile" class="tab-content">
+            
+            <div class="premium-card">
+                <div class="premium-badge">BioStack Premium Gold</div>
+                <h3 class="premium-title">ИИ-Рекомендации 2.0</h3>
+                <p class="premium-desc">Эксклюзивный доступ к расширенному анализу перекрестной совместимости и оптимизации липидных профилей.</p>
+                <button id="premium-btn" class="btn-premium-toggle btn-interactive" onclick="togglePremiumStatus()">Активировать подписку (100 ₽/мес)</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div id="stat-count" class="stat-val">0</div>
+                    <div class="stat-lbl">Добавок в стеке</div>
+                </div>
+                <div class="stat-item">
+                    <div id="stat-kpd" class="stat-val">0%</div>
+                    <div class="stat-lbl">Средний КПД</div>
+                </div>
+                <div class="stat-item">
+                    <div id="stat-conflicts" class="stat-val">0</div>
+                    <div class="stat-lbl">Предупреждений</div>
+                </div>
+            </div>
+
+            <div class="bio-guide">
+                <h4 class="bio-guide-title">Клинические правила нутрициологии</h4>
+                <div class="guide-rule">Хелатные формы (глицинат, таурат, малат) усваиваются на 70-90% эффективнее минеральных солей.</div>
+                <div class="guide-rule">Кофеин блокирует транспортные системы усвоения железа и кальция на 2 часа.</div>
+                <div class="guide-rule">Цинк, Кальций и Железо конкурируют за одни и те же ионные каналы в тонком кишечнике.</div>
+                <div class="guide-rule">Жирорастворимые коферменты (D3, K2, Q10, Омега-3) требуют присутствия триглицеридов пищи для желчеотделения.</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- --- Bottom Navigation Bar --- -->
+    <nav class="nav-bar">
+        <div class="nav-item btn-interactive active" onclick="switchTab('stack', this)">
+            <span class="nav-icon">📱</span>
+            <span>Мой Стек</span>
+        </div>
+        <div class="nav-item btn-interactive" onclick="switchTab('scanner', this)">
+            <span class="nav-icon">🔍</span>
+            <span>ИИ-Сканер</span>
+        </div>
+        <div class="nav-item btn-interactive" onclick="switchTab('profile', this)">
+            <span class="nav-icon">👑</span>
+            <span>Профиль</span>
+        </div>
+    </nav>
+
+    <!-- --- Scripting logic --- -->
+    <script>
+        // --- 1. SUPPLEMENT DATABASE ---
+        const supplementsDb = {
+            magnesium: {
+                name: "Магний",
+                eng: "Magnesium",
+                unit: "мг",
+                defaultDose: 400,
+                forms: [
+                    { name: "Оксид", kpd: 4, note: "Худшая форма. Плохо усваивается, раздражает ЖКТ, дает слабительный эффект." },
+                    { name: "Цитрат", kpd: 30, note: "Среднее усвоение. Хорош для кишечника, но может слабить в больших дозах." },
+                    { name: "Глицинат / Бисглицинат", kpd: 85, note: "Премиум-хелат. Идеально расслабляет ЦНС, снимает стресс, не слабит." },
+                    { name: "Треонат", kpd: 95, note: "Максимальный КПД. Единственная форма, проникающая в мозг через ГЭБ. Прокачивает память и фокус." },
+                    { name: "Малат", kpd: 75, note: "Органическая форма с яблочной кислотой. Дает энергию, убирает утреннюю разбитость." }
+                ],
+                antagonists: ["calcium", "iron", "zinc"],
+                synergies: ["b_complex", "vitamin_d3"],
+                optimalTime: (form) => {
+                    if (form && form.includes("Малат")) return "morning";
+                    if (form && (form.includes("Глицинат") || form.includes("Треонат"))) return "bedtime";
+                    return "evening";
+                }
+            },
+            omega3: {
+                name: "Омега-3 / Fish Oil",
+                eng: "Omega-3",
+                unit: "мг",
+                defaultDose: 1000,
+                forms: [
+                    { name: "Стандартный концентрат (TG)", kpd: 75, note: "Натуральные триглицериды, отлично усваиваются с жирной пищей." },
+                    { name: "Этиловый эфир (EE)", kpd: 50, note: "Требует присутствия жиров в еде для полноценной активации панкреатической липазы." }
+                ],
+                antagonists: [],
+                synergies: ["vitamin_d3", "coenzyme_q10"],
+                optimalTime: () => "midday",
+                isOmega3: true
+            },
+            zinc: {
+                name: "Цинк",
+                eng: "Zinc",
+                unit: "мг",
+                defaultDose: 25,
+                forms: [
+                    { name: "Пиколинат", kpd: 75, note: "Отличная биодоступность, мягко для желудка." },
+                    { name: "Глицинат (хелат)", kpd: 80, note: "Высокая биодоступность, не конкурирует при всасывании со стандартными рецепторами." },
+                    { name: "Оксид / Сульфат", kpd: 10, note: "Дешевое агрессивное сырье, часто вызывает тошноту при приеме натощак." }
+                ],
+                antagonists: ["iron", "calcium", "magnesium"],
+                synergies: [],
+                optimalTime: () => "midday"
+            },
+            iron: {
+                name: "Железо",
+                eng: "Iron",
+                unit: "мг",
+                defaultDose: 25,
+                forms: [
+                    { name: "Бисглицинат (хелат)", kpd: 80, note: "Легкодоступное железо, не вредит слизистой ЖКТ, высокая стабильность." },
+                    { name: "Сульфат железа", kpd: 10, note: "Низкое усвоение, высокий риск запоров, металлический привкус." }
+                ],
+                antagonists: ["calcium", "magnesium", "zinc"],
+                synergies: ["vitamin_c"],
+                optimalTime: () => "morning_empty"
+            },
+            vitamin_d3: {
+                name: "Витамин D3",
+                eng: "Vitamin D3",
+                unit: "ME",
+                defaultDose: 2000,
+                forms: [
+                    { name: "Холекальциферол (из ланолина)", kpd: 80, note: "Стандартная высокоэффективная жирорастворимая форма." },
+                    { name: "Веганский D3 (из лишайника)", kpd: 75, note: "Подходит для вегетарианцев, хорошая степень усвоения." }
+                ],
+                antagonists: [],
+                synergies: ["vitamin_k2", "magnesium", "omega3"],
+                optimalTime: () => "morning"
+            },
+            calcium: {
+                name: "Кальций",
+                eng: "Calcium",
+                unit: "мг",
+                defaultDose: 500,
+                forms: [
+                    { name: "Цитрат", kpd: 40, note: "Хорошо усваивается независимо от кислотности желудка, безопасен для почек." },
+                    { name: "Карбонат", kpd: 20, note: "Требует много соляной кислоты. Может провоцировать вздутие." }
+                ],
+                antagonists: ["iron", "magnesium", "zinc"],
+                synergies: ["vitamin_d3", "vitamin_k2"],
+                optimalTime: () => "evening"
+            },
+            collagen: {
+                name: "Коллаген",
+                eng: "Collagen",
+                unit: "г",
+                defaultDose: 5,
+                forms: [
+                    { name: "Гидролизованные пептиды", kpd: 85, note: "Расщепленные аминокислотные цепочки, быстро всасываются в кровоток." },
+                    { name: "Нативный (II тип)", kpd: 30, note: "Используется для регуляции воспалительных процессов в суставах." }
+                ],
+                antagonists: [],
+                synergies: ["vitamin_c"],
+                optimalTime: () => "morning_empty"
+            },
+            vitamin_c: {
+                name: "Витамин C",
+                eng: "Vitamin C",
+                unit: "мг",
+                defaultDose: 500,
+                forms: [
+                    { name: "Аскорбат натрия / Кальция", kpd: 75, note: "Буферизованный некислый витамин C, бережный к ЖКТ." },
+                    { name: "Липосомальный Витамин C", kpd: 90, note: "Премиум-инкапсуляция. Максимальная доставка в клетку без побочных эффектов." },
+                    { name: "Аскорбиновая кислота", kpd: 40, note: "Простая кислая форма, при высоких дозах раздражает слизистую желудка." }
+                ],
+                antagonists: [],
+                synergies: ["iron", "collagen"],
+                optimalTime: () => "morning"
+            },
+            iodine: {
+                name: "Йод",
+                eng: "Iodine",
+                unit: "мкг",
+                defaultDose: 150,
+                forms: [
+                    { name: "Калия йодид", kpd: 90, note: "Высокоочищенное соединение с точной дозировкой." },
+                    { name: "Келп (бурые водоросли)", kpd: 70, note: "Органический источник йода с природными кофакторами." }
+                ],
+                antagonists: [],
+                synergies: [],
+                optimalTime: () => "morning"
+            },
+            probiotics: {
+                name: "Пробиотики",
+                eng: "Probiotics",
+                unit: "млрд КОЕ",
+                defaultDose: 10,
+                forms: [
+                    { name: "Микрокапсулированные штаммы", kpd: 80, note: "Капсулы устойчивы к кислой среде желудка, раскрываются строго в кишечнике." },
+                    { name: "Стандартная сухая культура", kpd: 40, note: "Значительная часть полезных бактерий нейтрализуется соляной кислотой желудка." }
+                ],
+                antagonists: [],
+                synergies: [],
+                optimalTime: () => "bedtime"
+            },
+            b_complex: {
+                name: "Витамины группы B",
+                eng: "B-Complex",
+                unit: "мг",
+                defaultDose: 50,
+                forms: [
+                    { name: "Метилированные коферменты (Активные)", kpd: 85, note: "Усваиваются напрямую клетками в обход реакций метилирования в печени." },
+                    { name: "Синтетические формы", kpd: 35, note: "Малоэффективны при генетических полиморфизмах обмена витаминов." }
+                ],
+                antagonists: [],
+                synergies: ["magnesium"],
+                optimalTime: () => "morning"
+            },
+            coenzyme_q10: {
+                name: "Коэнзим Q10",
+                eng: "Coenzyme Q10",
+                unit: "мг",
+                defaultDose: 100,
+                forms: [
+                    { name: "Убихинол", kpd: 90, note: "Восстановленная активная форма. Сильный антиоксидант с высокой абсорбцией." },
+                    { name: "Убихинон", kpd: 40, note: "Окисленная форма. Требует конвертации клетками организма в убихинол." }
+                ],
+                antagonists: [],
+                synergies: ["omega3"],
+                optimalTime: () => "midday"
+            },
+            vitamin_k2: {
+                name: "Витамин K2",
+                eng: "Vitamin K2",
+                unit: "мкг",
+                defaultDose: 100,
+                forms: [
+                    { name: "Menaquinone-7 (MK-7)", kpd: 90, note: "Имеет длинную боковую цепь, циркулирует в плазме крови до 72 часов." },
+                    { name: "Menaquinone-4 (MK-4)", kpd: 60, note: "Короткая форма, быстро выводится, требует частого применения." }
+                ],
+                antagonists: [],
+                synergies: ["vitamin_d3", "calcium"],
+                optimalTime: () => "midday"
+            },
+            theanine: {
+                name: "L-Теанин",
+                eng: "L-Theanine",
+                unit: "мг",
+                defaultDose: 200,
+                forms: [
+                    { name: "Очищенный экстракт L-теанина", kpd: 85, note: "Стимулирует альфа-волны в мозге, убирая психоэмоциональное напряжение." }
+                ],
+                antagonists: [],
+                synergies: [],
+                optimalTime: () => "bedtime"
+            },
+            curcumin: {
+                name: "Куркумин",
+                eng: "Curcumin",
+                unit: "мг",
+                defaultDose: 500,
+                forms: [
+                    { name: "Куркумин с пиперином", kpd: 75, note: "Добавление пиперина увеличивает биодоступность экстракта до 2000%." },
+                    { name: "Стандартный экстракт 95%", kpd: 5, note: "Низкая системная биодоступность из-за быстрой глюкуронизации в печени." }
+                ],
+                antagonists: [],
+                synergies: [],
+                optimalTime: () => "midday"
+            }
+        };
+
+        // --- 2. SLOT CONFIGURATIONS ---
+        const slotConfigs = {
+            3: [
+                { id: "morning", name: "Утро" },
+                { id: "afternoon", name: "Обед" },
+                { id: "evening", name: "Вечер" }
+            ],
+            4: [
+                { id: "morning_empty", name: "Утро (натощак)" },
+                { id: "midday", name: "Обед" },
+                { id: "evening", name: "Вечер" },
+                { id: "bedtime", name: "Перед сном" }
+            ],
+            6: [
+                { id: "morning_empty", name: "Утро (натощак)" },
+                { id: "morning_food", name: "Утро (с едой)" },
+                { id: "midday", name: "Обед" },
+                { id: "afternoon", name: "День" },
+                { id: "evening_food", name: "Вечер (с едой)" },
+                { id: "bedtime", name: "Перед сном" }
+            ]
+        };
+
+        // --- 3. STATE MANAGEMENT ---
+        let appState = {
+            currentTab: 'stack',
+            slotsMode: 4,
+            premiumActive: false,
+            activeSuppKey: null,
+            stack: [
+                // Prepopulate some default elements with known issues for analytical showcase
+                { id: 'item1', key: 'magnesium', formName: 'Оксид', dose: 400, slot: 'morning_empty', epa: null, dha: null },
+                { id: 'item2', key: 'iron', formName: 'Сульфат железа', dose: 25, slot: 'morning_empty', epa: null, dha: null },
+                { id: 'item3', key: 'omega3', formName: 'Стандартный концентрат (TG)', dose: 1000, slot: 'midday', epa: 150, dha: 120 }
+            ]
+        };
+
+        // --- 4. LIFECYCLE INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            renderAll();
+        });
+
+        function saveToLocalStorage() {
+            localStorage.setItem('biostack_state', JSON.stringify(appState));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('biostack_state');
+            if (saved) {
+                try {
+                    appState = JSON.parse(saved);
+                } catch (e) {
+                    console.error("Error loading state", e);
+                }
+            }
+        }
+
+        // --- 5. RENDER SYSTEM ---
+        function renderAll() {
+            renderSchedulerControls();
+            renderTimeline();
+            renderDiagnostics();
+            renderProfile();
+        }
+
+        function switchTab(tabId, el) {
+            appState.currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            el.classList.add('active');
+        }
+
+        function renderSchedulerControls() {
+            const btns = document.querySelectorAll('.mode-btn');
+            btns.forEach((btn, idx) => {
+                const modes = [3, 4, 6];
+                if (modes[idx] === appState.slotsMode) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function changeSlotsMode(mode) {
+            appState.slotsMode = parseInt(mode);
+            
+            // Map existing items to closest active slot configurations safely
+            appState.stack.forEach(item => {
+                const availableSlots = slotConfigs[appState.slotsMode].map(s => s.id);
+                if (!availableSlots.includes(item.slot)) {
+                    item.slot = availableSlots[0];
+                }
+            });
+
+            saveToLocalStorage();
+            renderAll();
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            const currentSlots = slotConfigs[appState.slotsMode];
+
+            currentSlots.forEach(slot => {
+                const slotDiv = document.createElement('div');
+                slotDiv.className = 'timeline-section';
+
+                const slotHeader = document.createElement('div');
+                slotHeader.className = 'slot-header';
+                slotHeader.innerHTML = `<span>🕒</span> ${slot.name}`;
+                slotDiv.appendChild(slotHeader);
+
+                const slotContainer = document.createElement('div');
+                slotContainer.className = 'slot-container';
+
+                const slotItems = appState.stack.filter(item => item.slot === slot.id);
+
+                if (slotItems.length === 0) {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'slot-empty-placeholder';
+                    placeholder.textContent = 'Нет назначенных БАДов';
+                    slotContainer.appendChild(placeholder);
+                } else {
+                    slotItems.forEach(item => {
+                        const card = renderSupplementCard(item);
+                        slotContainer.appendChild(card);
+                    });
+                }
+
+                slotDiv.appendChild(slotContainer);
+                container.appendChild(slotDiv);
+            });
+        }
+
+        function renderSupplementCard(item) {
+            const dbRef = supplementsDb[item.key];
+            if (!dbRef) return document.createElement('div');
+
+            const formDetails = dbRef.forms.find(f => f.name === item.formName) || dbRef.forms[0];
+            const kpd = formDetails.kpd;
+
+            let kpdClass = 'low';
+            if (kpd >= 75) kpdClass = '';
+            else if (kpd >= 30) kpdClass = 'medium';
+
+            const card = document.createElement('div');
+            card.className = `supp-card btn-interactive`;
+            card.id = `card-${item.id}`;
+
+            // Check dynamic card alerts
+            const analysis = getCardSpecificAnalysis(item);
+            if (analysis.hasConflict) card.classList.add('has-conflict');
+            else if (analysis.hasWarning) card.classList.add('has-warning');
+            else if (analysis.hasSynergy) card.classList.add('has-synergy');
+
+            card.innerHTML = `
+                <div class="supp-header" onclick="toggleAccordion('${item.id}')">
+                    <div class="supp-info-left">
+                        <div class="supp-title-row">
+                            <span class="supp-name">${dbRef.name}</span>
+                            <span class="badge badge-kpd ${kpdClass}">${kpd}% КПД</span>
+                        </div>
+                        <span class="supp-form-desc">${item.formName} — ${item.dose} ${dbRef.unit}</span>
+                    </div>
+                    <span id="chevron-${item.id}" class="supp-chevron">▼</span>
+                </div>
+                <div id="panel-${item.id}" class="supp-details-panel">
+                    <p class="biochemistry-text"><strong>Биохимический профиль:</strong> ${formDetails.note}</p>
+                    ${analysis.html}
+                    <div class="supp-actions-row">
+                        <select class="supp-select-timing" onchange="manualMoveItem('${item.id}', this.value)">
+                            ${slotConfigs[appState.slotsMode].map(slot => `
+                                <option value="${slot.id}" ${item.slot === slot.id ? 'selected' : ''}>Перенести: ${slot.name}</option>
+                            `).join('')}
+                        </select>
+                        <button class="btn-delete-supp btn-interactive" onclick="deleteSupplement('${item.id}')">Удалить</button>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function toggleAccordion(id) {
+            const panel = document.getElementById(`panel-${id}`);
+            const chevron = document.getElementById(`chevron-${id}`);
+            if (panel && chevron) {
+                const isOpen = panel.classList.contains('show');
+                if (isOpen) {
+                    panel.classList.remove('show');
+                    chevron.classList.remove('open');
+                } else {
+                    panel.classList.add('show');
+                    chevron.classList.add('open');
+                }
+            }
+        }
+
+        // --- 6. PHARMACOLOGICAL & BIOCHEMICAL ANALYSIS ENGINE ---
+        function getCardSpecificAnalysis(item) {
+            let html = '';
+            let hasConflict = false;
+            let hasWarning = false;
+            let hasSynergy = false;
+
+            const dbRef = supplementsDb[item.key];
+            if (!dbRef) return { html, hasConflict, hasWarning, hasSynergy };
+
+            const formDetails = dbRef.forms.find(f => f.name === item.formName) || dbRef.forms[0];
+
+            // 1. Low bioavailability warnings
+            if (formDetails.kpd < 30) {
+                html += `<div class="alert-box warning">⚠️ <strong>Низкая биодоступность:</strong> ${formDetails.name} имеет низкую абсорбцию. Возможен дискомфорт ЖКТ.</div>`;
+                hasWarning = true;
+            }
+
+            // 2. Omega DHA/EPA check
+            if (item.key === 'omega3' && item.epa !== null && item.dha !== null) {
+                const totalAcids = (parseInt(item.epa) || 0) + (parseInt(item.dha) || 0);
+                if (totalAcids < 500) {
+                    html += `<div class="alert-box warning">⚠️ <strong>Субоптимальный липидный профиль:</strong> Сумма EPA+DHA (${totalAcids} мг) ниже терапевтического порога. Потребуется больше капсул.</div>`;
+                    hasWarning = true;
+                } else {
+                    html += `<div class="alert-box synergy">🔥 <strong>Высокий индекс чистоты:</strong> Рабочая концентрация EPA/DHA (${totalAcids} мг) эффективна для мембранных структур.</div>`;
+                    hasSynergy = true;
+                }
+            }
+
+            // 3. Antagonists sharing current time slot
+            const sameSlotItems = appState.stack.filter(i => i.slot === item.slot && i.id !== item.id);
+            sameSlotItems.forEach(other => {
+                if (dbRef.antagonists.includes(other.key)) {
+                    const otherName = supplementsDb[other.key].name;
+                    html += `<div class="alert-box conflict">🛑 <strong>Прямой антагонизм:</strong> Данный прием блокирует усвоение ${otherName}. Разнесите по времени.</div>`;
+                    hasConflict = true;
+                }
+            });
+
+            // 4. Synergy in current time slot
+            sameSlotItems.forEach(other => {
+                if (dbRef.synergies.includes(other.key)) {
+                    const otherName = supplementsDb[other.key].name;
+                    html += `<div class="alert-box synergy">🔥 <strong>Коферментная синергия:</strong> Синергическая связь с ${otherName} повышает клиническую эффективность.</div>`;
+                    hasSynergy = true;
+                }
+            });
+
+            // 5. Special warnings
+            if (item.key === 'iron') {
+                html += `<div class="alert-box warning">🕒 Кофеин и дубильные вещества чая снижают кишечный захват железа на 70%. Не совмещать.</div>`;
+            }
+
+            return { html, hasConflict, hasWarning, hasSynergy };
+        }
+
+        function calculateStackScore() {
+            if (appState.stack.length === 0) return { score: 100, logs: ["📈 Добавьте ваши БАДы, чтобы запустить биохимический анализ совместимости."] };
+
+            let score = 100;
+            let logs = [];
+
+            // Group by slot
+            const slotGroups = {};
+            appState.stack.forEach(item => {
+                if (!slotGroups[item.slot]) slotGroups[item.slot] = [];
+                slotGroups[item.slot].push(item);
+            });
+
+            // Iterate items
+            appState.stack.forEach(item => {
+                const dbRef = supplementsDb[item.key];
+                if (!dbRef) return;
+
+                const formDetails = dbRef.forms.find(f => f.name === item.formName) || dbRef.forms[0];
+
+                // Bad bioavailability
+                if (formDetails.kpd < 30) {
+                    score -= 10;
+                    logs.push(`⚠️ Форма <strong>${dbRef.name} (${item.formName})</strong> обладает низким КПД. Желательно использовать органические хелаты.`);
+                }
+
+                // Omega bad dose
+                if (item.key === 'omega3' && item.epa !== null && item.dha !== null) {
+                    const sum = (parseInt(item.epa) || 0) + (parseInt(item.dha) || 0);
+                    if (sum < 500) {
+                        score -= 10;
+                        logs.push(`⚠️ Концентрация омега-кислот в <strong>${dbRef.name}</strong> низкая (${sum} мг). Проверьте качество сырья.`);
+                    }
+                }
+
+                // Check Antagonists
+                const siblings = slotGroups[item.slot] || [];
+                siblings.forEach(sibling => {
+                    if (sibling.id === item.id) return;
+                    if (dbRef.antagonists.includes(sibling.key)) {
+                        score -= 15;
+                        const sibRef = supplementsDb[sibling.key];
+                        const slotName = slotConfigs[appState.slotsMode].find(s => s.id === item.slot)?.name || item.slot;
+                        logs.push(`🛑 Конфликт в фазе <strong>[${slotName}]</strong>: совместный прием <strong>${dbRef.name}</strong> и <strong>${sibRef.name}</strong> взаимно ухудшает их адсорбцию.`);
+                    }
+                });
+
+                // Check Synergies
+                siblings.forEach(sibling => {
+                    if (sibling.id === item.id) return;
+                    if (dbRef.synergies.includes(sibling.key)) {
+                        score += 5;
+                        const sibRef = supplementsDb[sibling.key];
+                        const slotName = slotConfigs[appState.slotsMode].find(s => s.id === item.slot)?.name || item.slot;
+                        logs.push(`🔥 Синергический эффект <strong>[${slotName}]</strong>: совместная адъювантная связь <strong>${dbRef.name}</strong> + <strong>${sibRef.name}</strong>.`);
+                    }
+                });
+            });
+
+            // Bound score between 10 and 100
+            score = Math.max(10, Math.min(100, score));
+
+            if (logs.length === 0 && appState.stack.length > 0) {
+                logs.push("✅ Стек сбалансирован идеально. Конфликтов не обнаружено, кофакторы совместимы.");
+            }
+
+            return { score, logs };
+        }
+
+        function renderDiagnostics() {
+            const analysis = calculateStackScore();
+            
+            const scoreEl = document.getElementById('efficiency-value');
+            const fillEl = document.getElementById('efficiency-progress');
+            const logEl = document.getElementById('diagnostic-log');
+
+            scoreEl.textContent = `${analysis.score}%`;
+            fillEl.style.width = `${analysis.score}%`;
+
+            if (analysis.score < 50) {
+                scoreEl.style.color = 'var(--accent-red)';
+            } else if (analysis.score < 80) {
+                scoreEl.style.color = 'var(--accent-amber)';
+            } else {
+                scoreEl.style.color = 'var(--accent-green)';
+            }
+
+            logEl.innerHTML = '';
+            analysis.logs.forEach(logText => {
+                const item = document.createElement('div');
+                item.className = 'diagnostic-item';
+                item.innerHTML = logText;
+                logEl.appendChild(item);
+            });
+        }
+
+        // --- 7. AUTOCOMPLETE SEARCH & SCANNER ---
+        function handleSearch() {
+            const query = document.getElementById('search-bar').value.toLowerCase().trim();
+            const listEl = document.getElementById('autocomplete-list');
+            
+            if (!query) {
+                listEl.style.display = 'none';
+                return;
+            }
+
+            const matches = [];
+            for (const key in supplementsDb) {
+                const item = supplementsDb[key];
+                if (item.name.toLowerCase().includes(query) || item.eng.toLowerCase().includes(query)) {
+                    matches.push({ key, ...item });
+                }
+            }
+
+            if (matches.length > 0) {
+                listEl.innerHTML = '';
+                matches.forEach(match => {
+                    const row = document.createElement('div');
+                    row.className = 'autocomplete-item';
+                    row.innerHTML = `<span>${match.name}</span><span style="color:var(--text-secondary); font-size:12px;">${match.eng}</span>`;
+                    row.onclick = () => selectSupplementForConfig(match.key);
+                    listEl.appendChild(row);
+                });
+                listEl.style.display = 'block';
+            } else {
+                listEl.style.display = 'none';
+            }
+        }
+
+        function selectSupplementForConfig(key) {
+            const dbRef = supplementsDb[key];
+            if (!dbRef) return;
+
+            appState.activeSuppKey = key;
+
+            document.getElementById('search-bar').value = dbRef.name;
+            document.getElementById('autocomplete-list').style.display = 'none';
+
+            // Configure title
+            document.getElementById('configurator-title').textContent = dbRef.name;
+
+            // Forms dropdown
+            const formSelect = document.getElementById('config-form');
+            formSelect.innerHTML = '';
+            dbRef.forms.forEach((form, idx) => {
+                const option = document.createElement('option');
+                option.value = form.name;
+                option.textContent = `${form.name} (КПД: ${form.kpd}%)`;
+                formSelect.appendChild(option);
+            });
+
+            // Display default dosage
+            document.getElementById('dosage-label').textContent = `Дозировка (${dbRef.unit})`;
+            document.getElementById('config-dosage').value = dbRef.defaultDose;
+
+            // Handle Omega 3 special controls
+            const omegaPanel = document.getElementById('omega-panel');
+            const omegaStatus = document.getElementById('omega-status-box');
+            if (dbRef.isOmega3) {
+                omegaPanel.style.display = 'grid';
+                document.getElementById('omega-epa').value = 360;
+                document.getElementById('omega-dha').value = 240;
+                omegaStatus.style.display = 'block';
+                handleOmegaCalculations();
+            } else {
+                omegaPanel.style.display = 'none';
+                omegaStatus.style.display = 'none';
+            }
+
+            // Time Slots dynamic population based on current appState.slotsMode
+            const timeSelect = document.getElementById('config-time');
+            timeSelect.innerHTML = '';
+            slotConfigs[appState.slotsMode].forEach(slot => {
+                const option = document.createElement('option');
+                option.value = slot.id;
+                option.textContent = slot.name;
+                timeSelect.appendChild(option);
+            });
+
+            // Select recommended slot
+            const recSlot = getHeuristicSlot(key, dbRef.forms[0].name, appState.slotsMode);
+            timeSelect.value = recSlot;
+
+            // Update form description note
+            handleFormChange();
+
+            document.getElementById('configurator').style.display = 'block';
+        }
+
+        function handleFormChange() {
+            const key = appState.activeSuppKey;
+            const dbRef = supplementsDb[key];
+            if (!dbRef) return;
+
+            const selectedFormName = document.getElementById('config-form').value;
+            const formObj = dbRef.forms.find(f => f.name === selectedFormName);
+
+            const noteEl = document.getElementById('config-form-note');
+            if (formObj) {
+                noteEl.textContent = formObj.note;
+            } else {
+                noteEl.textContent = '';
+            }
+        }
+
+        function handleOmegaCalculations() {
+            const epa = parseInt(document.getElementById('omega-epa').value) || 0;
+            const dha = parseInt(document.getElementById('omega-dha').value) || 0;
+            const total = epa + dha;
+
+            const statusBox = document.getElementById('omega-status-box');
+            if (total < 500) {
+                statusBox.className = "alert-box warning";
+                statusBox.innerHTML = `⚠️ <strong>Концентрация омега кислот (${total} мг) низкая.</strong> Рекомендуемая терапевтическая дозировка активных EPA+DHA — от 500 мг.`;
+            } else {
+                statusBox.className = "alert-box synergy";
+                statusBox.innerHTML = `🔥 <strong>Рабочая концентрация (${total} мг).</strong> Высокая степень очистки и достаточная терапевтическая норма.`;
+            }
+        }
+
+        // --- 8. STACK MODIFICATIONS (CRUD) ---
+        function addSupplementToStack() {
+            const key = appState.activeSuppKey;
+            const dbRef = supplementsDb[key];
+            if (!dbRef) return;
+
+            const formName = document.getElementById('config-form').value;
+            const dose = parseInt(document.getElementById('config-dosage').value) || dbRef.defaultDose;
+            const slot = document.getElementById('config-time').value;
+
+            let epa = null;
+            let dha = null;
+
+            if (dbRef.isOmega3) {
+                epa = parseInt(document.getElementById('omega-epa').value) || 0;
+                dha = parseInt(document.getElementById('omega-dha').value) || 0;
+            }
+
+            const item = {
+                id: 'supp_' + Date.now(),
+                key,
+                formName,
+                dose,
+                slot,
+                epa,
+                dha
+            };
+
+            appState.stack.push(item);
+            saveToLocalStorage();
+
+            // Reset input form
+            document.getElementById('configurator').style.display = 'none';
+            document.getElementById('search-bar').value = '';
+            appState.activeSuppKey = null;
+
+            // Return user back to Stack tab with smooth feel
+            switchTab('stack', document.querySelector('.nav-item'));
+
+            renderAll();
+        }
+
+        function deleteSupplement(id) {
+            appState.stack = appState.stack.filter(item => item.id !== id);
+            saveToLocalStorage();
+            renderAll();
+        }
+
+        function manualMoveItem(id, newSlot) {
+            const item = appState.stack.find(i => i.id === id);
+            if (item) {
+                item.slot = newSlot;
+                saveToLocalStorage();
+                renderAll();
+            }
+        }
+
+        // --- 9. HEURISTIC OPTIMIZATION ENGINE ---
+        function runAIOptimization() {
+            appState.stack.forEach(item => {
+                item.slot = getHeuristicSlot(item.key, item.formName, appState.slotsMode);
+            });
+
+            // Prevent direct primary interactions of hard conflicts that are grouped
+            resolveHardConflicts(appState.stack, appState.slotsMode);
+
+            saveToLocalStorage();
+            renderAll();
+        }
+
+        function getHeuristicSlot(suppKey, formName, mode) {
+            if (mode === 3) {
+                // morning, afternoon, evening
+                if (suppKey === 'iron' || suppKey === 'collagen' || suppKey === 'b_complex' || suppKey === 'iodine') return 'morning';
+                if (suppKey === 'magnesium' && formName.includes('Малат')) return 'morning';
+                if (suppKey === 'omega3' || suppKey === 'zinc' || suppKey === 'vitamin_d3' || suppKey === 'coenzyme_q10' || suppKey === 'vitamin_k2' || suppKey === 'curcumin' || suppKey === 'vitamin_c') return 'afternoon';
+                if (suppKey === 'magnesium' || suppKey === 'calcium' || suppKey === 'probiotics' || suppKey === 'theanine') return 'evening';
+                return 'morning';
+            } else if (mode === 4) {
+                // morning_empty, midday, evening, bedtime
+                if (suppKey === 'iron' || suppKey === 'collagen') return 'morning_empty';
+                if (suppKey === 'b_complex' || suppKey === 'iodine' || suppKey === 'vitamin_d3' || suppKey === 'vitamin_c') return 'midday';
+                if (suppKey === 'magnesium' && formName.includes('Малат')) return 'midday';
+                if (suppKey === 'omega3' || suppKey === 'zinc' || suppKey === 'coenzyme_q10' || suppKey === 'vitamin_k2' || suppKey === 'curcumin') return 'midday';
+                if (suppKey === 'calcium') return 'evening';
+                if (suppKey === 'magnesium' || suppKey === 'probiotics' || suppKey === 'theanine') return 'bedtime';
+                return 'midday';
+            } else {
+                // 6 slots: morning_empty, morning_food, midday, afternoon, evening_food, bedtime
+                if (suppKey === 'iron' || suppKey === 'collagen') return 'morning_empty';
+                if (suppKey === 'b_complex' || suppKey === 'iodine' || (suppKey === 'magnesium' && formName.includes('Малат'))) return 'morning_food';
+                if (suppKey === 'omega3' || suppKey === 'vitamin_d3' || suppKey === 'coenzyme_q10' || suppKey === 'vitamin_k2') return 'morning_food';
+                if (suppKey === 'zinc' || suppKey === 'curcumin') return 'midday';
+                if (suppKey === 'vitamin_c') return 'afternoon';
+                if (suppKey === 'calcium') return 'evening_food';
+                if (suppKey === 'magnesium' || suppKey === 'probiotics' || suppKey === 'theanine') return 'bedtime';
+                return 'midday';
+            }
+        }
+
+        // Additional physical distribution solver to separate hard conflicts
+        function resolveHardConflicts(stack, mode) {
+            const iron = stack.find(i => i.key === 'iron');
+            const calcium = stack.find(i => i.key === 'calcium');
+            const magnesium = stack.find(i => i.key === 'magnesium' && !i.formName.includes('Малат'));
+            const zinc = stack.find(i => i.key === 'zinc');
+
+            if (mode === 3) {
+                // Resolve Magnesium and Calcium clash
+                if (calcium && magnesium && calcium.slot === magnesium.slot) {
+                    calcium.slot = 'afternoon'; // Calcium shifts to afternoon
+                }
+                // Resolve Zinc and Iron
+                if (iron && zinc && iron.slot === zinc.slot) {
+                    zinc.slot = 'afternoon';
+                }
+            } else if (mode === 4) {
+                // Separation in 4 intervals is highly reliable
+                if (calcium && magnesium && calcium.slot === magnesium.slot) {
+                    calcium.slot = 'evening';
+                    magnesium.slot = 'bedtime';
+                }
+            } else if (mode === 6) {
+                // 6 intervals allows highly refined segregation
+                if (calcium && magnesium && calcium.slot === magnesium.slot) {
+                    calcium.slot = 'evening_food';
+                    magnesium.slot = 'bedtime';
+                }
+            }
+        }
+
+        // --- 10. TEXT PLAN GENERATOR ---
+        function copyScheduleToClipboard() {
+            if (appState.stack.length === 0) {
+                alert("Стек пуст.");
+                return;
+            }
+
+            let text = `🏥 BIOLINK AI - ПЕРСОНАЛЬНЫЙ БИОХИМИЧЕСКИЙ ПЛАН\n`;
+            text += `Режим планирования: ${appState.slotsMode} интервалов\n`;
+            text += `=========================================\n\n`;
+
+            const currentSlots = slotConfigs[appState.slotsMode];
+            currentSlots.forEach(slot => {
+                const items = appState.stack.filter(i => i.slot === slot.id);
+                if (items.length > 0) {
+                    text += `🕒 ${slot.name.toUpperCase()}:\n`;
+                    items.forEach(item => {
+                        const dbRef = supplementsDb[item.key];
+                        const omegaDetails = (item.key === 'omega3' && item.epa) ? ` (EPA: ${item.epa}мг / DHA: ${item.dha}мг)` : '';
+                        text += `  • ${dbRef.name} [${item.formName}] — ${item.dose} ${dbRef.unit}${omegaDetails}\n`;
+                    });
+                    text += `\n`;
+                }
+            });
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Текстовый план скопирован в буфер обмена!");
+            }).catch(err => {
+                console.error("Error copy", err);
+            });
+        }
+
+        // --- 11. PROFILE & ANALYTICS WIDGETS ---
+        function renderProfile() {
+            const statCount = document.getElementById('stat-count');
+            const statKpd = document.getElementById('stat-kpd');
+            const statConflicts = document.getElementById('stat-conflicts');
+            const premiumBtn = document.getElementById('premium-btn');
+
+            // Set count
+            statCount.textContent = appState.stack.length;
+
+            // Set avg kpd
+            if (appState.stack.length > 0) {
+                let totalKpd = 0;
+                appState.stack.forEach(item => {
+                    const dbRef = supplementsDb[item.key];
+                    if (dbRef) {
+                        const formDetails = dbRef.forms.find(f => f.name === item.formName) || dbRef.forms[0];
+                        totalKpd += formDetails.kpd;
+                    }
+                });
+                statKpd.textContent = `${Math.round(totalKpd / appState.stack.length)}%`;
+            } else {
+                statKpd.textContent = '0%';
+            }
+
+            // Warnings count
+            let warningCount = 0;
+            appState.stack.forEach(item => {
+                const analysis = getCardSpecificAnalysis(item);
+                if (analysis.hasConflict || analysis.hasWarning) warningCount++;
+            });
+            statConflicts.textContent = warningCount;
+
+            // Premium status visual update
+            if (appState.premiumActive) {
+                premiumBtn.textContent = 'Премиум подписка активна (Отключить)';
+                premiumBtn.classList.add('active');
+            } else {
+                premiumBtn.textContent = 'Активировать за 100 ₽ / мес';
+                premiumBtn.classList.remove('active');
+            }
+        }
+
+        function togglePremiumStatus() {
+            appState.premiumActive = !appState.premiumActive;
+            saveToLocalStorage();
+            renderProfile();
+        }
+    </script>
+</body>
+</html>
